@@ -1,6 +1,7 @@
 export type Categoria = {
   id: string;
   nombre: string;
+  imagen?: string;
 };
 
 export const categorias: Categoria[] = [
