@@ -4,7 +4,7 @@ import { marcas } from "@/src/data/marcas";
 import { AppRoute, buildRoute, ROUTES } from "@/src/navigation/routes";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View, Image} from "react-native";
 import "react-native-reanimated";
 
 async function llamarApi() {
@@ -80,6 +80,7 @@ export default function IndexScreen() {
 type ListItem = {
   id: string;
   nombre: string;
+  imagen?: string; //le pongo el ? para que la imagen no sea obligatoria, por si me llega a fallar la inmportacion de la imagen
 };
 
 type SectionListProps = {
@@ -95,7 +96,9 @@ const SeccionList = ({ title, items, route }: SectionListProps) => {
     router.push(buildRoute(route, { nombre: item.id }));
   };
 
-  const esGrilla = title === "Categorias" || title === "Marcas";
+  const esCategorias = title === "Categorias";
+  const esMarcas = title === "Marcas";
+  const esGrilla = esCategorias || esMarcas;
 
   return (
     <View style={styles.listBlock}>
@@ -105,8 +108,32 @@ const SeccionList = ({ title, items, route }: SectionListProps) => {
           <Pressable
             key={item.id}
             onPress={() => navToListItem(item)}
-            style={[styles.itemButton, esGrilla && styles.itemGrilla]}
+            style={[
+              styles.itemButton, 
+              esGrilla && styles.itemGrilla,
+              esMarcas && styles.interiorMarca,
+              esCategorias && styles.interiorCategoria
+            ]}
           >
+            {esMarcas && (
+              <Image 
+                source={{ uri: item.imagen || "https://picsum.photos/200" }} 
+                style={styles.imagenMarca}
+                resizeMode="cover"
+              />
+            )}
+
+            {esCategorias && (
+              item.imagen ? (
+              <Image 
+                source={{ uri: item.imagen }} 
+                style={styles.imagenCategoria} 
+                resizeMode="cover"
+              />
+            ) : (
+              <View style={styles.imagenCategoria} />
+            )
+            )}
             <Text style={styles.itemText}>{item.nombre}</Text>
           </Pressable>
         ))}
@@ -153,7 +180,27 @@ const styles = StyleSheet.create({
     width: "48%",
     height: 240,
     borderRadius: 16,
-    justifyContent: "flex-end",
-    paddingBottom: 20,
+  },
+  interiorMarca: {
+    justifyContent: "space-evenly", // Separa la imagen del texto
+    alignItems: "center",           // Centra todo
+  },
+  interiorCategoria: {
+    justifyContent: "flex-end",     // Vuelve a tirar el texto para abajo
+    paddingBottom: 20,              // Le da el margen con el piso
+  },
+  imagenMarca: {
+    width: 140,
+    height: 140,
+    borderRadius: 70,
+    alignSelf: "center",
+    overflow: "hidden",
+    backgroundColor: "#e2e8f0",
+  },
+  imagenCategoria: {
+    width: "100%",
+    height: "85%",
+    borderRadius: 8,
+    backgroundColor: "#e2e8f0",
   },
 });
