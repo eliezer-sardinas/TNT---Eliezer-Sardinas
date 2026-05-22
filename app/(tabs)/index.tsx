@@ -95,15 +95,17 @@ const SeccionList = ({ title, items, route }: SectionListProps) => {
     router.push(buildRoute(route, { nombre: item.id }));
   };
 
+  const esGrilla = title === "Categorias" || title === "Marcas";
+
   return (
     <View style={styles.listBlock}>
       <Text style={styles.listTitle}>{title}</Text>
-      <View style={styles.itemsContainer}>
+      <View style={[styles.itemsContainer, esGrilla && { justifyContent: "space-between" }]}>
         {items.map((item) => (
           <Pressable
             key={item.id}
             onPress={() => navToListItem(item)}
-            style={styles.itemButton}
+            style={[styles.itemButton, esGrilla && styles.itemGrilla]}
           >
             <Text style={styles.itemText}>{item.nombre}</Text>
           </Pressable>
@@ -146,5 +148,12 @@ const styles = StyleSheet.create({
   },
   itemText: {
     fontSize: 16,
+  },
+  itemGrilla: {
+    width: "48%",
+    height: 240,
+    borderRadius: 16,
+    justifyContent: "flex-end",
+    paddingBottom: 20,
   },
 });
