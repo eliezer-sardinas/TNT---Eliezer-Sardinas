@@ -1,5 +1,6 @@
-import { View, Text, StyleSheet, FlatList, Image, TextInput} from "react-native";
+import { View, Text, StyleSheet, FlatList, Image, TextInput, Pressable} from "react-native";
 import { useState } from "react";
+import { useRouter } from "expo-router";
 
 {/* esta seria la informacion basica de momento para el componente de lista de productos,
 que es el que se va a repetir tanto para categorias como para marcas */}
@@ -10,6 +11,7 @@ type ListaProductosProps = {
 
 // Creo el componente recibiendo los props
 export default function ListaProductos({ titulo, datos }: ListaProductosProps) {
+    const router = useRouter();
     // guardo lo que el usuario escribe en el buscador
     const [busqueda, setBusqueda] = useState("");
 
@@ -36,61 +38,61 @@ export default function ListaProductos({ titulo, datos }: ListaProductosProps) {
         {/* Aca iria el buscador de productos*/}
         {/* antes el buscador tenia un view, pero se me sumaban los margenes del padding, asi que lo dejo asi*/}
         <TextInput
-            style={styles.buscadorProducto}
-            placeholder="🔍 Buscar productos..."
-            placeholderTextColor="#94a3b8"
-            value={busqueda}
-            onChangeText={(texto) => setBusqueda(texto)}
+          style={styles.buscadorProducto}
+          placeholder="🔍 Buscar productos..."
+          placeholderTextColor="#94a3b8"
+          value={busqueda}
+          onChangeText={(texto) => setBusqueda(texto)}
         />
         
 
         {/* hago la grilla de los productos (que seria cada itenProducto) */}
         <FlatList
-        data={datosFiltrados}
-        keyExtractor={(item, index) => index.toString()}
-        contentContainerStyle={styles.lista}
-        
-        ListEmptyComponent={
-            <View style={styles.productoVacio}>
-            <Text style={styles.textoVacio}>No se encontraron productos</Text>
-            </View>
-        }
-        
-        renderItem={({ item }) => (
-            <View style={styles.itemProducto}>
-                {/* columna izquierda: imagen */}
-                <Image 
-                    source={{ uri: item.image_url || "https://via.placeholder.com/100" }} 
-                    style={styles.imagenProducto}
-                />
+          data={datosFiltrados}
+          keyExtractor={(item, index) => index.toString()}
+          contentContainerStyle={styles.lista}
+          
+          ListEmptyComponent={
+              <View style={styles.productoVacio}>
+              <Text style={styles.textoVacio}>No se encontraron productos</Text>
+              </View>
+          }
+          
+          renderItem={({ item }) => (
+              <Pressable style={styles.itemProducto} onPress={() => router.push({ pathname: "/producto/[id]", params: { id: item.id } })}>
+                  {/* columna izquierda: imagen */}
+                  <Image 
+                      source={{ uri: item.image_url || "https://via.placeholder.com/100" }} 
+                      style={styles.imagenProducto}
+                  />
 
-                {/* columna central: informacion */}
-                <View style={styles.infoContenedor}>
-                    {/* numberOfLines={2} evita que nombres muy largos que rompan la tarjeta */}
-                    <Text style={styles.nombreProducto} numberOfLines={2}>
-                    {item.name || "Producto sin nombre"}
-                    </Text>
-                    <Text style={styles.marcaProducto}>
-                    {item.brands || "MARCA DESCONOCIDA"}
-                    </Text>
+                  {/* columna central: informacion */}
+                  <View style={styles.infoContenedor}>
+                      {/* numberOfLines={2} evita que nombres muy largos que rompan la tarjeta */}
+                      <Text style={styles.nombreProducto} numberOfLines={2}>
+                      {item.name || "Producto sin nombre"}
+                      </Text>
+                      <Text style={styles.marcaProducto}>
+                      {item.brands || "MARCA DESCONOCIDA"}
+                      </Text>
 
-                    {/* esto lo voy a ver despues, pero de momento lo hago estatico */}
-                    <View style={styles.insigniasContenedor}>
-                    <View style={[styles.insignia, { backgroundColor: "#16a34a" }]}>
-                        <Text style={styles.insigniaTextoBlanco}>NUTRI-SCORE A</Text>
-                    </View>
-                    <View style={[styles.insignia, { backgroundColor: "#bbf7d0" }]}>
-                        <Text style={styles.insigniaTextoVerdeClaro}>ECO-SCORE A+</Text>
-                    </View>
-                    </View>
-                </View>
+                      {/* esto lo voy a ver despues, pero de momento lo hago estatico */}
+                      <View style={styles.insigniasContenedor}>
+                      <View style={[styles.insignia, { backgroundColor: "#16a34a" }]}>
+                          <Text style={styles.insigniaTextoBlanco}>NUTRI-SCORE A</Text>
+                      </View>
+                      <View style={[styles.insignia, { backgroundColor: "#bbf7d0" }]}>
+                          <Text style={styles.insigniaTextoVerdeClaro}>ECO-SCORE A+</Text>
+                      </View>
+                      </View>
+                  </View>
 
-                {/* columna derecha: flechita par ver el producto, de momento sin comportamiento*/}
-                <View style={styles.flechaContenedor}>
-                    <Text style={styles.flecha}>›</Text>
-                </View>
-            </View>
-        )}
+                  {/* columna derecha: flechita par ver el producto, de momento sin comportamiento*/}
+                  <View style={styles.flechaContenedor}>
+                      <Text style={styles.flecha}>›</Text>
+                  </View>
+              </Pressable>
+          )}
         />
         
         </View>
