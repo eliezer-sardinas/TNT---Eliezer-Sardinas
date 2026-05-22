@@ -1,4 +1,5 @@
-import { View, Text, StyleSheet, FlatList, Image} from "react-native";
+import { View, Text, StyleSheet, FlatList, Image, TextInput} from "react-native";
+import { useState } from "react";
 
 {/* esta seria la informacion basica de momento para el componente de lista de productos,
 que es el que se va a repetir tanto para categorias como para marcas */}
@@ -9,35 +10,53 @@ type ListaProductosProps = {
 
 // Creo el componente recibiendo los props
 export default function ListaProductos({ titulo, datos }: ListaProductosProps) {
-  
-  return (
-    <View style={styles.container}>
-      
-      {/* el header con nombre de categoria/marca y cantidad de productos */}
-      {/* decidi hacer un header asi el buscador esta disponible en todo momento*/}
-      <View style={styles.header}>
-        <Text style={styles.titulo}>{titulo}</Text>
-        <Text style={styles.subtitulo}>{datos.length} PRODUCTOS ENCONTRADOS</Text>
-      </View>
+    // guardo lo que el usuario escribe en el buscador
+    const [busqueda, setBusqueda] = useState("");
 
-      {/* Aca iria el buscador de productos*/}
-      <View style={styles.buscadorProducto}>
-        <Text style={{ color: "#94a3b8" }}>🔍 Buscador en construcción...</Text>
-      </View>
-
-      {/* Mensaje del producto vacio */}
-      {datos.length === 0 ? (
-        <View style={styles.productoVacio}>
-          <Text style={styles.textoVacio}>Todavía no hay productos acá </Text>
-        </View>
-      ) : (
+    //filtro la lista original de productos segun lo que el usuario escriba en el buscador
+    const datosFiltrados = datos.filter((item) => {
+        // Si no buscó nada, mostramos la lista entera
+        if (busqueda === "") return true;
         
-        /* hago la grilla de los productos (que seria cada itenProducto) */
+        // evito errores por si el producto viene sin nombre, y hago la busqueda case-insensitive
+        const nombreProducto = item.name ? item.name.toLowerCase() : "";
+        return nombreProducto.includes(busqueda.toLowerCase());
+    });
+    
+    return (
+        <View style={styles.container}>
+        
+        {/* el header con nombre de categoria/marca y cantidad de productos */}
+        {/* decidi hacer un header asi el buscador esta disponible en todo momento*/}
+        <View style={styles.header}>
+            <Text style={styles.titulo}>{titulo}</Text>
+            <Text style={styles.subtitulo}>{datosFiltrados.length} PRODUCTOS ENCONTRADOS</Text>
+        </View>
+
+        {/* Aca iria el buscador de productos*/}
+        {/* antes el buscador tenia un view, pero se me sumaban los margenes del padding, asi que lo dejo asi*/}
+        <TextInput
+            style={styles.buscadorProducto}
+            placeholder="🔍 Buscar productos..."
+            placeholderTextColor="#94a3b8"
+            value={busqueda}
+            onChangeText={(texto) => setBusqueda(texto)}
+        />
+        
+
+        {/* hago la grilla de los productos (que seria cada itenProducto) */}
         <FlatList
-          data={datos}
-          keyExtractor={(item, index) => index.toString()}
-          contentContainerStyle={styles.lista}
-          renderItem={({ item }) => (
+        data={datosFiltrados}
+        keyExtractor={(item, index) => index.toString()}
+        contentContainerStyle={styles.lista}
+        
+        ListEmptyComponent={
+            <View style={styles.productoVacio}>
+            <Text style={styles.textoVacio}>No se encontraron productos</Text>
+            </View>
+        }
+        
+        renderItem={({ item }) => (
             <View style={styles.itemProducto}>
                 {/* columna izquierda: imagen */}
                 <Image 
@@ -71,12 +90,11 @@ export default function ListaProductos({ titulo, datos }: ListaProductosProps) {
                     <Text style={styles.flecha}>›</Text>
                 </View>
             </View>
-          )}
+        )}
         />
-      )}
-      
-    </View>
-  );
+        
+        </View>
+    );
 }
 
 // estilos base para que no se vea todo amontonado
@@ -91,7 +109,7 @@ const styles = StyleSheet.create({
     paddingBottom: 16,
   },
   titulo: {
-    fontSize: 32,
+    fontSize: 40,
     fontWeight: "bold",
     color: "#0f172a",
     textTransform: "capitalize",
@@ -103,6 +121,7 @@ const styles = StyleSheet.create({
     textTransform: "uppercase",
   },
   buscadorProducto: {
+    fontSize: 22,
     marginHorizontal: 24,
     backgroundColor: "#e2e8f0",
     padding: 16,
