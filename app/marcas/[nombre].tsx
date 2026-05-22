@@ -1,5 +1,7 @@
+import { useProductos } from "@/src/hooks/useProductos";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
+import ListaProductos from "@/src/components/lista-productos";
 
 type MarcaParams = {
   nombre: string;
@@ -7,29 +9,18 @@ type MarcaParams = {
 
 export default function MarcaScreen() {
   const { nombre } = useLocalSearchParams<MarcaParams>();
+  const { data } = useProductos(nombre);
 
   return (
-    <View style={styles.container}>
-      <Stack.Screen options={{ title: nombre }} />
-      <Text style={styles.title}>Marca</Text>
-      <Text style={styles.value}>{nombre}</Text>
+    <View style={{ flex: 1 }}>
+        {/* el titulo para la flechita de volver */}
+        <Stack.Screen options={{ title: nombre }} /> 
+        
+        {/* invoco a la ListaProductos */}
+        <ListaProductos 
+          titulo={nombre} 
+          datos={data?.products || []} 
+        />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    gap: 12,
-    padding: 24,
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: "700",
-  },
-  value: {
-    fontSize: 20,
-  },
-});
