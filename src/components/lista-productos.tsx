@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
     paddingBottom: 16,
   },
   titulo: {
-    fontSize: 40,
+    fontSize: 36,
     fontWeight: "bold",
     color: "#0f172a",
     textTransform: "capitalize",
