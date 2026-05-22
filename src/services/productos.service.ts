@@ -20,6 +20,28 @@ export async function searchProducts(
   return data as ProductSearchResponse;
 }
 
+export const getProductById = async (barcode: string) => {
+  const url = `https://world.openfoodfacts.org/api/v0/product/${barcode}.json`;
+  
+  const response = await fetch(url, {
+    // mantengo el mismo User-Agent por las dudas
+    headers: { "User-Agent": "UNTDF TNT 2026" },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Error HTTP: ${response.status}`);
+  }
+
+  const data = await response.json();
+  
+  // la api devuelve 1 si encuentra el producto, sino devuelve cero
+  if (data.status !== 1) {
+    throw new Error("Producto no encontrado en la base de datos");
+  }
+
+  return data.product;
+};
+
 // ===================================================
 // TYPES
 // ===================================================
