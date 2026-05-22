@@ -1,6 +1,6 @@
 import { useProductos } from "@/src/hooks/useProductos";
 import { Stack, useLocalSearchParams } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
+import { View, ActivityIndicator} from "react-native";
 import ListaProductos from "@/src/components/lista-productos";
 
 type MarcaParams = {
@@ -9,7 +9,7 @@ type MarcaParams = {
 
 export default function MarcaScreen() {
   const { nombre } = useLocalSearchParams<MarcaParams>();
-  const { data } = useProductos(nombre);
+  const { data, isLoading} = useProductos(nombre);
 
   return (
     <View style={{ flex: 1 }}>
@@ -17,10 +17,11 @@ export default function MarcaScreen() {
         <Stack.Screen options={{ title: nombre }} /> 
         
         {/* invoco a la ListaProductos */}
-        <ListaProductos 
-          titulo={nombre} 
-          datos={data?.products || []} 
-        />
+        {isLoading ? (
+            <ActivityIndicator size="large" color="#0f172a" style={{ flex: 1 }} />
+        ) : (
+            <ListaProductos titulo={nombre} datos={data?.products || []} />
+        )}
     </View>
   );
 }
