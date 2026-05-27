@@ -6,6 +6,8 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View, Image} from "react-native";
 import "react-native-reanimated";
+import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 
 async function llamarApi() {
   try {
@@ -80,7 +82,10 @@ export default function IndexScreen() {
 type ListItem = {
   id: string;
   nombre: string;
-  imagen?: string; //le pongo el ? para que la imagen no sea obligatoria, por si me llega a fallar la inmportacion de la imagen
+  imagen?: string;
+  bg_color?: string;
+  text_color?: string;
+  icon?: any;
 };
 
 type SectionListProps = {
@@ -112,7 +117,7 @@ const SeccionList = ({ title, items, route }: SectionListProps) => {
               styles.itemButton, 
               esGrilla && styles.itemGrilla,
               esMarcas && styles.interiorMarca,
-              esCategorias && styles.interiorCategoria
+              esCategorias ? [styles.interiorCategoria, { backgroundColor: item.bg_color, borderWidth: 0 }] : null
             ]}
           >
             {esMarcas && (
@@ -124,17 +129,23 @@ const SeccionList = ({ title, items, route }: SectionListProps) => {
             )}
 
             {esCategorias && (
-              item.imagen ? (
-              <Image 
-                source={{ uri: item.imagen }} 
-                style={styles.imagenCategoria} 
-                resizeMode="cover"
-              />
-            ) : (
-              <View style={styles.imagenCategoria} />
-            )
+              <>
+                <LinearGradient
+                    colors={["rgba(255, 255, 255, 0.45)", "transparent"]}
+                    start={{ x: 0, y: 0 }} // arranca arriba a la izquierda
+                    end={{ x: 0.8, y: 0.8 }} // termina hacia abajo a la derecha
+                    style={StyleSheet.absoluteFill} // ocupa toda la tarjeta sola
+                  />
+                <View style={styles.iconoContenedor}>
+                  <Ionicons name={item.icon || "cube-outline"} size={40} color={item.text_color || "#fff"} style={{ opacity: 0.6 }} />
+                </View>
+                <Text style={[styles.itemTextCategoria, { color: item.text_color || "#fff" }]}>{item.nombre}</Text>
+              </>
             )}
-            <Text style={styles.itemText}>{item.nombre}</Text>
+
+            {!esCategorias && <Text style={styles.itemText}>{item.nombre}</Text>}
+            {/* para que en algun futuro le voy a quitar el nombre y que se entienda solo con la imagen de la marca */}
+            {/* {!esCategorias && !esMarcas && <Text style={styles.itemText}>{item.nombre}</Text>} */}
           </Pressable>
         ))}
       </View>
@@ -166,9 +177,6 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   itemButton: {
-    backgroundColor: "#f0f4f8",
-    borderWidth: 1,
-    borderColor: "#cbd5e1",
     borderRadius: 999,
     paddingVertical: 10,
     paddingHorizontal: 14,
@@ -178,29 +186,34 @@ const styles = StyleSheet.create({
   },
   itemGrilla: {
     width: "48%",
-    height: 240,
     borderRadius: 16,
   },
+
   interiorMarca: {
-    justifyContent: "space-evenly", // Separa la imagen del texto
-    alignItems: "center",           // Centra todo
+    justifyContent: "space-evenly",
+    alignItems: "center",
+    height: 240,
   },
   interiorCategoria: {
-    justifyContent: "flex-end",     // Vuelve a tirar el texto para abajo
-    paddingBottom: 20,              // Le da el margen con el piso
+    height: 220,
+    justifyContent: "space-between",
+    padding: 16,
+    overflow: "hidden"
   },
+  iconoContenedor: {
+    alignItems: "flex-end",
+  },
+  itemTextCategoria: {
+    fontSize: 18,
+    fontWeight: "800",
+  },
+
   imagenMarca: {
-    width: 140,
-    height: 140,
-    borderRadius: 70,
+    width: 160,
+    height: 160,
+    borderRadius: 80,
     alignSelf: "center",
     overflow: "hidden",
-    backgroundColor: "#e2e8f0",
-  },
-  imagenCategoria: {
-    width: "100%",
-    height: "85%",
-    borderRadius: 8,
     backgroundColor: "#e2e8f0",
   },
 });
