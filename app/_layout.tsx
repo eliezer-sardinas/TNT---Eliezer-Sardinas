@@ -8,6 +8,7 @@ export default function RootLayout() {
     <QueryClientProvider client={queryClient}>
       <Stack screenOptions={{ headerBackButtonDisplayMode: "minimal" }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="producto/[id]" options={{ title: "Detalle del Producto" }} />
       </Stack>
     </QueryClientProvider>
   );
