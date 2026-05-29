@@ -5,14 +5,14 @@ export type Marca = {
 };
 
 export const marcas: Marca[] = [
-  { id: "nestle", nombre: "nestle", imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0sijr7fSt5HKy1n3hC0wbc8invHBWzTdo7A&s" },
-  { id: "coca-cola", nombre: "coca-cola", imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBKN7ABHqOy11ltRU9wX_plPA_7QUavfU9yQ&s" },
-  { id: "pepsi", nombre: "pepsi", imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcdkBYRIiY_FsMiJzaUiM_VZwuDKkr-9IQww&s"},
-  { id: "danone", nombre: "danone" },
-  { id: "kelloggs", nombre: "kelloggs" },
-  { id: "unilever", nombre: "unilever" },
-  { id: "mondelez", nombre: "mondelez" },
-  { id: "mars", nombre: "mars" },
-  { id: "ferrero", nombre: "ferrero" },
-  { id: "lactalis", nombre: "lactalis" },
+  { id: "nestle", nombre: "nestle", imagen: require("../../assets/logos/marcas/nestle-2.png") },
+  { id: "coca-cola", nombre: "coca-cola", imagen: require("../../assets/logos/marcas/coca.png")},
+  { id: "pepsi", nombre: "pepsi", imagen: require("../../assets/logos/marcas/pepsi.png") },
+  { id: "danone", nombre: "danone", imagen: require("../../assets/logos/marcas/danone.png") },
+  { id: "kelloggs", nombre: "kelloggs", imagen: require("../../assets/logos/marcas/kelloggs.png") },
+  { id: "unilever", nombre: "unilever", imagen: require("../../assets/logos/marcas/unilever.png") },
+  { id: "mondelez", nombre: "mondelez", imagen: require("../../assets/logos/marcas/modelez.png") },
+  { id: "mars", nombre: "mars", imagen: require("../../assets/logos/marcas/mars.png") },
+  { id: "ferrero", nombre: "ferrero", imagen: require("../../assets/logos/marcas/ferrero.png") },
+  { id: "lactalis", nombre: "lactalis", imagen: require("../../assets/logos/marcas/lactalis.png") },
 ];
