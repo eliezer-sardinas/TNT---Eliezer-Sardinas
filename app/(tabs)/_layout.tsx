@@ -5,7 +5,7 @@ export default function RootLayout() {
   return (
     <Tabs screenOptions={{ headerShown: false }}>
       <Tabs.Screen
-        name="index"
+        name="(inicio)"
         options={{
           title: "Inicio",
           headerTitle: "Inicio",
@@ -39,6 +39,7 @@ export default function RootLayout() {
       <Tabs.Screen
         name="clases"
         options={{
+          href: null, // para que no se muestre el tab de clases, aunque el codigo fisico siga estando, para que pueda ver lso ejemplos de las clases
           title: "Clases",
           headerTitle: "Clases",
           tabBarLabel: "Clases",
