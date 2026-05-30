@@ -3,8 +3,8 @@ export async function searchProducts(
 ): Promise<ProductSearchResponse> {
   const url = "https://world.openfoodfacts.org/api/v2/search";
   const params = new URLSearchParams({
-    // brands_tags: "ferrero",
     categories_tags: categorias,
+    fields: "_id,product_name,brands,image_url,nutriscore_grade,ecoscore_grade",
   });
 
   const response = await fetch(`${url}?${params.toString()}`, {

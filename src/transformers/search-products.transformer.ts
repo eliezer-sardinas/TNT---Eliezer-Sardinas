@@ -15,6 +15,10 @@ export function transformSearchProductsResponse(
     return {
       id: product._id,
       name: product.product_name,
+      brands: product.brands,
+      image_url: product.image_url,
+      nutriscore_grade: product.nutriscore_grade,
+      ecoscore_grade: product.ecoscore_grade,
     };
   });
 
@@ -31,5 +35,9 @@ type MyProductSearchResponse = {
 
 type MyProduct = {
   id: string;
-  name: string;
+  name?: string;
+  brands?: string;
+  image_url?: string;
+  nutriscore_grade?: string;
+  ecoscore_grade?: string;
 };
