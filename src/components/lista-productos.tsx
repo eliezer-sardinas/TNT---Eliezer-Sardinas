@@ -1,12 +1,25 @@
 import { View, Text, StyleSheet, FlatList, Image, TextInput, Pressable} from "react-native";
 import { useState } from "react";
 import { useRouter } from "expo-router";
+import InsigniaNutriscore from "../components/insignia-nutriscore";
+import InsigniaEcoscore from "../components/insignia-ecostore";
 
 {/* esta seria la informacion basica de momento para el componente de lista de productos,
 que es el que se va a repetir tanto para categorias como para marcas */}
+
+{/* le pongo todos nulos porque la api a veces me trae algunos datos y a aveces algunos no */}
+export type Producto = {
+  id: string | number;
+  name?: string;
+  brands?: string;
+  image_url?: string;
+  nutriscore_grade?: string;
+  ecoscore_grade?: string;
+};
+
 type ListaProductosProps = {
   titulo: string;
-  datos: any[]; // de momento le pongo "any[]" hasta que arme el tipo exacto
+  datos: Producto[];
 };
 
 // Creo el componente recibiendo los props
@@ -35,7 +48,6 @@ export default function ListaProductos({ titulo, datos }: ListaProductosProps) {
             <Text style={styles.subtitulo}>{datosFiltrados.length} PRODUCTOS ENCONTRADOS</Text>
         </View>
 
-        {/* Aca iria el buscador de productos*/}
         {/* antes el buscador tenia un view, pero se me sumaban los margenes del padding, asi que lo dejo asi*/}
         <TextInput
           style={styles.buscadorProducto}
@@ -62,7 +74,7 @@ export default function ListaProductos({ titulo, datos }: ListaProductosProps) {
               <Pressable style={styles.itemProducto} onPress={() => router.push({ pathname: "/producto/[id]", params: { id: item.id } })}>
                   {/* columna izquierda: imagen */}
                   <Image 
-                      source={{ uri: item.image_url || "https://via.placeholder.com/100" }} 
+                      source={ item.image_url ? { uri: item.image_url } : require("../../assets/logos/marcas/imagen-no-disponible.png") }
                       style={styles.imagenProducto}
                   />
 
@@ -76,14 +88,12 @@ export default function ListaProductos({ titulo, datos }: ListaProductosProps) {
                       {item.brands || "MARCA DESCONOCIDA"}
                       </Text>
 
-                      {/* esto lo voy a ver despues, pero de momento lo hago estatico */}
+                      {/* insignias del producto */}
                       <View style={styles.insigniasContenedor}>
-                      <View style={[styles.insignia, { backgroundColor: "#16a34a" }]}>
-                          <Text style={styles.insigniaTextoBlanco}>NUTRI-SCORE A</Text>
-                      </View>
-                      <View style={[styles.insignia, { backgroundColor: "#bbf7d0" }]}>
-                          <Text style={styles.insigniaTextoVerdeClaro}>ECO-SCORE A+</Text>
-                      </View>
+                        <View style={styles.insigniasContenedor}>
+                          <InsigniaNutriscore letra={item.nutriscore_grade} />
+                          <InsigniaEcoscore letra={item.ecoscore_grade} />
+                        </View>
                       </View>
                   </View>
 
