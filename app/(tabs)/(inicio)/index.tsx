@@ -104,11 +104,14 @@ const SeccionList = ({ title, items, route }: SectionListProps) => {
   const esCategorias = title === "Categorias";
   const esMarcas = title === "Marcas";
   const esGrilla = esCategorias || esMarcas;
+  const esEtiquetas = title === "Etiquetas";
 
   return (
     <View style={styles.listBlock}>
       <Text style={styles.listTitle}>{title}</Text>
-      <View style={[styles.itemsContainer, esGrilla && { justifyContent: "space-between" }]}>
+      <View style={[styles.itemsContainer, esGrilla && { justifyContent: "space-between" },
+        esEtiquetas && { flexDirection: "row", flexWrap: "wrap", gap: 10 }
+      ]}>
         {items.map((item) => (
           <Pressable
             key={item.id}
@@ -117,7 +120,8 @@ const SeccionList = ({ title, items, route }: SectionListProps) => {
               styles.itemButton, 
               esGrilla && styles.itemGrilla,
               esMarcas && styles.interiorMarca,
-              esCategorias ? [styles.interiorCategoria, { backgroundColor: item.bg_color, borderWidth: 0 }] : null
+              esCategorias ? [styles.interiorCategoria, { backgroundColor: item.bg_color, borderWidth: 0 }] : null,
+              esEtiquetas && styles.etiquetaChip,
             ]}
           >
             {esMarcas && (
@@ -143,7 +147,7 @@ const SeccionList = ({ title, items, route }: SectionListProps) => {
               </>
             )}
 
-            {!esCategorias && <Text style={styles.itemText}>{item.nombre}</Text>}
+            {!esCategorias && <Text style={[styles.itemText, esEtiquetas && styles.textoEtiqueta]}>{item.nombre}</Text>}
             {/* para que en algun futuro le voy a quitar el nombre y que se entienda solo con la imagen de la marca */}
             {/* {!esCategorias && !esMarcas && <Text style={styles.itemText}>{item.nombre}</Text>} */}
           </Pressable>
@@ -216,4 +220,17 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     backgroundColor: "#e2e8f0",
   },
+
+  etiquetaChip: {
+    backgroundColor: '#dcfce7',
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderRadius: 20,
+    borderWidth: 0,
+  },
+  textoEtiqueta: {
+    fontSize: 14,
+    fontWeight: '500',
+  },
+  
 });
