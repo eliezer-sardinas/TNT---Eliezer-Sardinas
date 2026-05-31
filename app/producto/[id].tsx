@@ -1,6 +1,7 @@
 import { useProducto } from "@/src/hooks/useProducto";
 import { useLocalSearchParams } from "expo-router";
-import { View, Text, ActivityIndicator, Image, ScrollView, StyleSheet} from "react-native";
+import { View, Text, ActivityIndicator, ScrollView, StyleSheet} from "react-native";
+import { Image } from "expo-image";
 
 
 export default function ProductoScreen() {
@@ -33,9 +34,10 @@ return (
       {/* mitad superior para el fondo y la imagen del producto */}
       <View style={styles.imagenContenedor}>
         <Image
-          source={{ uri: data?.image_url || "https://via.placeholder.com/400" }}
+          source={ data?.image_url ? { uri: data.image_url } : require("@/assets/genericas/imagen-no-disponible.png") }
           style={styles.imagen}
-          resizeMode="contain"
+          contentFit="contain"
+          transition={300}
         />
       </View>
 

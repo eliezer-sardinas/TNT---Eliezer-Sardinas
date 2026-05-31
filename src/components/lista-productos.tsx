@@ -1,4 +1,5 @@
-import { View, Text, StyleSheet, FlatList, Image, TextInput, Pressable} from "react-native";
+import { View, Text, StyleSheet, FlatList, TextInput, Pressable} from "react-native";
+import { Image } from "expo-image";
 import { useState } from "react";
 import { useRouter } from "expo-router";
 import InsigniaNutriscore from "../components/insignia-nutriscore";
@@ -76,6 +77,8 @@ export default function ListaProductos({ titulo, datos }: ListaProductosProps) {
                   <Image 
                       source={ item.image_url ? { uri: item.image_url } : require("@/assets/genericas/imagen-no-disponible.png") }
                       style={styles.imagenProducto}
+                      contentFit="contain"
+                      transition={300}
                   />
 
                   {/* columna central: informacion */}
