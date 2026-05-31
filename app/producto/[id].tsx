@@ -115,6 +115,11 @@ return (
         </View>
 
         <View style={styles.filaNutricional}>
+          <Text style={styles.textoFila}>Fibra</Text>
+          <Text style={styles.valorFila}>{data?.nutriments?.fiber_100g || 0}g</Text>
+        </View>
+
+        <View style={styles.filaNutricional}>
           <Text style={styles.textoFila}>Proteínas</Text>
           <Text style={styles.valorFila}>{data?.nutriments?.proteins_100g || 0}g</Text>
         </View>
