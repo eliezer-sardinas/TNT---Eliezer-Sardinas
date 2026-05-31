@@ -74,7 +74,7 @@ export default function ListaProductos({ titulo, datos }: ListaProductosProps) {
               <Pressable style={styles.itemProducto} onPress={() => router.push({ pathname: "/producto/[id]", params: { id: item.id } })}>
                   {/* columna izquierda: imagen */}
                   <Image 
-                      source={ item.image_url ? { uri: item.image_url } : require("../../assets/logos/marcas/imagen-no-disponible.png") }
+                      source={ item.image_url ? { uri: item.image_url } : require("@/assets/genericas/imagen-no-disponible.png") }
                       style={styles.imagenProducto}
                   />
 

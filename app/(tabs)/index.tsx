@@ -126,7 +126,7 @@ const SeccionList = ({ title, items, route }: SectionListProps) => {
           >
             {esMarcas && (
               <Image 
-                source={item.imagen || require("@/assets/logos/marcas/imagen-no-disponible.png")}
+                source={item.imagen || require("@/assets/genericas/imagen-no-disponible.png")}
                 style={styles.imagenMarca}
                 resizeMode="cover"
               />
