@@ -5,7 +5,7 @@ export default function RootLayout() {
   return (
     <Tabs screenOptions={{ headerShown: false }}>
       <Tabs.Screen
-        name="(inicio)"
+        name="index"
         options={{
           title: "Inicio",
           headerTitle: "Inicio",
