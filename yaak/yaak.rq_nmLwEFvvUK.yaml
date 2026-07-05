@@ -1,0 +1,49 @@
+type: http_request
+model: http_request
+id: rq_nmLwEFvvUK
+createdAt: 2026-06-26T22:02:42.330392
+updatedAt: 2026-06-26T23:21:03.319156
+workspaceId: wk_xQLyVQy253
+folderId: fl_FdJnE7o78e
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: ''
+headers: []
+method: GET
+name: Buscar productos
+sortPriority: 1000.0
+url: ${[ BASE_URL ]}/cgi/search.pl
+urlParameters:
+- enabled: true
+  name: search_terms
+  value: coke
+  id: 0CcjxuwcPN
+- enabled: true
+  name: search_simple
+  value: '0'
+  id: wn2E5bKMNS
+- enabled: true
+  name: jqm
+  value: '1'
+  id: NVv5AXUFrm
+- enabled: true
+  name: ''
+  value: ''
+  id: 8xEBNeXT9h
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0

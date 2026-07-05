@@ -2,7 +2,7 @@ type: http_request
 model: http_request
 id: rq_92LY4moEHY
 createdAt: 2026-05-18T21:14:29.671362
-updatedAt: 2026-05-18T21:48:55.352337
+updatedAt: 2026-06-26T22:02:29.964970
 workspaceId: wk_xQLyVQy253
 folderId: fl_DvAr77429K
 authentication: {}
@@ -24,3 +24,18 @@ urlParameters:
   name: ''
   value: ''
   id: YHbBJiajAj
+settingSendCookies:
+  enabled: false
+  value: true
+settingStoreCookies:
+  enabled: false
+  value: true
+settingValidateCertificates:
+  enabled: false
+  value: true
+settingFollowRedirects:
+  enabled: false
+  value: true
+settingRequestTimeout:
+  enabled: false
+  value: 0

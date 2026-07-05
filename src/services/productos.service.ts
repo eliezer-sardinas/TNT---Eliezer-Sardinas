@@ -1,9 +1,69 @@
+export interface ProductDetailResponse {
+  code: string;
+  product: Product;
+  status: number;
+  status_verbose: string;
+}
+
+export async function getProduct(id: string): Promise<Product> {
+  const BASE_URL = process.env.EXPO_PUBLIC_API_URL;
+  const getParams =
+    "?fields=abbreviated_product_name,ecoscore_grade,id,image_url,ingredients_text,nutriscore_grade,nutriscore_score,nutriments";
+
+  const url = `${BASE_URL}/v2/product/${encodeURIComponent(id)}${getParams}`;
+
+  const response = await fetch(url, {
+    headers: { "User-Agent": "UNTDF TNT 2026" },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Error HTTP: ${response.status}`);
+  }
+
+  const data = (await response.json()) as ProductDetailResponse;
+
+  if (data.status !== 1) {
+    throw new Error("Producto no encontrado");
+  }
+
+  return data.product;
+}
+
 export async function searchProducts(
   categorias: string,
+  page: number = 1,
 ): Promise<ProductSearchResponse> {
-  const url = "https://world.openfoodfacts.org/api/v2/search";
+  const BASE_URL = process.env.EXPO_PUBLIC_API_URL;
+  const url = `${BASE_URL}/v2/search`;
   const params = new URLSearchParams({
-    categories_tags: categorias,
+  categories_tags: categorias,
+      page_size: "10",
+      page: String(page),
+      // optimización inyectada en la función de categorías
+      fields: "_id,product_name,brands,image_url,nutriscore_grade,ecoscore_grade",
+    });
+
+    const response = await fetch(`${url}?${params.toString()}`, {
+      headers: { "User-Agent": "UNTDF TNT 2026" },
+    });
+
+    if (!response.ok) {
+      throw new Error(`Error HTTP: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    return data as ProductSearchResponse;
+  }
+
+  export async function searchProductsByQuery(
+    query: string,
+  ): Promise<ProductSearchResponse> {
+    const BASE_URL = process.env.EXPO_PUBLIC_API_URL;
+    const url = `${BASE_URL}/v2/search`;
+    const params = new URLSearchParams({
+    search_terms: query,
+    // optimización inyectada en la función del buscador (corrigiendo el _id)
     fields: "_id,product_name,brands,image_url,nutriscore_grade,ecoscore_grade",
   });
 
@@ -69,7 +129,7 @@ export interface Product {
   allergens_from_user: string;
   allergens_hierarchy: string[];
   allergens_imported?: string;
-  allergens_lc?: AllergensLc;
+  allergens_lc?: string;
   allergens_tags: string[];
   amino_acids_prev_tags?: any[];
   amino_acids_tags: any[];
@@ -82,7 +142,7 @@ export interface Product {
   categories: string;
   categories_hierarchy: string[];
   categories_imported?: string;
-  categories_lc: AllergensLc;
+  categories_lc: string;
   categories_old: string;
   categories_properties: CategoriesProperties;
   categories_properties_tags: string[];
@@ -103,7 +163,7 @@ export interface Product {
   countries_beforescanbot?: string;
   countries_hierarchy: string[];
   countries_imported?: string;
-  countries_lc: AllergensLc;
+  countries_lc: string;
   countries_tags: string[];
   created_t: number;
   creator: string;
@@ -158,7 +218,7 @@ export interface Product {
   ingredients_from_palm_oil_tags: string[];
   ingredients_hierarchy: string[];
   ingredients_ids_debug?: string[];
-  ingredients_lc: AllergensLc;
+  ingredients_lc: string;
   ingredients_n: number;
   ingredients_n_tags: string[];
   ingredients_non_nutritive_sweeteners_n: number;
@@ -196,11 +256,11 @@ export interface Product {
   labels: string;
   labels_hierarchy: string[];
   labels_imported?: string;
-  labels_lc: AllergensLc;
+  labels_lc: string;
   labels_old: string;
   labels_tags: string[];
-  lang: AllergensLc;
-  lang_imported?: AllergensLc;
+  lang: string;
+  lang_imported?: string;
   languages: { [key: string]: number };
   languages_codes: LanguagesCodes;
   languages_hierarchy: string[];
@@ -212,8 +272,8 @@ export interface Product {
   last_modified_by: string;
   last_modified_t: number;
   last_updated_t: number;
-  lc: AllergensLc;
-  lc_imported?: AllergensLc;
+  lc: string;
+  lc_imported?: string;
   link?: string;
   main_countries_tags: any[];
   manufacturing_places?: string;
@@ -267,7 +327,7 @@ export interface Product {
   origin_it?: string;
   origins: string;
   origins_hierarchy: string[];
-  origins_lc: AllergensLc;
+  origins_lc: string;
   origins_old?: OriginsOld;
   origins_tags: string[];
   other_nutritional_substances_prev_tags?: any[];
@@ -337,7 +397,7 @@ export interface Product {
   traces_from_user: string;
   traces_hierarchy: string[];
   traces_imported?: string;
-  traces_lc: AllergensLc;
+  traces_lc: string;
   traces_tags: string[];
   unique_scans_n: number;
   unknown_ingredients_n: number;
@@ -425,12 +485,6 @@ export interface Product {
   preparation_fr_imported?: string;
   product_name_zh?: string;
   product_name_debug_tags?: any[];
-}
-
-export enum AllergensLc {
-  Ar = "ar",
-  En = "en",
-  Fr = "fr",
 }
 
 export interface CategoriesProperties {
