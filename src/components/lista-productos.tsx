@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "expo-router";
 import InsigniaNutriscore from "../components/insignia-nutriscore";
 import InsigniaEcoscore from "../components/insignia-ecostore";
+import { buildRoute, ROUTES } from "@/src/navigation/routes";
 
 {/* esta seria la informacion basica de momento para el componente de lista de productos,
 que es el que se va a repetir tanto para categorias como para marcas */}
@@ -72,7 +73,7 @@ export default function ListaProductos({ titulo, datos }: ListaProductosProps) {
           }
           
           renderItem={({ item }) => (
-              <Pressable style={styles.itemProducto} onPress={() => router.push({ pathname: "/producto/[id]", params: { id: item.id } })}>
+              <Pressable style={styles.itemProducto} onPress={() => router.push(buildRoute(ROUTES.PRODUCTO, { id: String(item.id) }))}>
                   {/* columna izquierda: imagen */}
                   <Image 
                       source={ item.image_url ? { uri: item.image_url } : require("@/assets/genericas/imagen-no-disponible.png") }
