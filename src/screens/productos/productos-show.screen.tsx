@@ -8,6 +8,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { useQueryClient } from "@tanstack/react-query";
 import { Stack } from "expo-router";
 import { Pressable } from "react-native"
+import InsigniaNutriscore from "@/src/components/insignia-nutriscore";
+import InsigniaEcoscore from "@/src/components/insignia-ecostore";
 
 function getNutriScoreColor(grade?: string): string {
   switch (grade?.toLowerCase()) {
@@ -117,25 +119,19 @@ return (
 
             <View style={styles.insigniasFila}>
             <View style={styles.cajaInsignia}>
-                <Text style={styles.insigniaTitulo}>NUTRI-SCORE</Text>
-                <View style={[styles.insigniaValor, { backgroundColor: getNutriScoreColor(data?.nutriscore_grade) }]}>
-                <Text style={styles.insigniaLetra}>{data?.nutriscore_grade?.toUpperCase() || "?"}</Text>
-                </View>
+              <Text style={styles.insigniaTitulo}>NUTRI-SCORE</Text>
+              <InsigniaNutriscore letra={data?.nutriscore_grade} />
             </View>
-
             <View style={styles.cajaInsignia}>
-                <Text style={styles.insigniaTitulo}>NOVA</Text>
-                <View style={[styles.insigniaValor, { backgroundColor: getNovaGroupColor(data?.nova_group) }]}>
+              <Text style={styles.insigniaTitulo}>NOVA</Text>
+              <View style={[styles.insigniaValor, { backgroundColor: getNovaGroupColor(data?.nova_group) }]}>
                 <Text style={styles.insigniaLetra}>{data?.nova_group || "?"}</Text>
-                </View>
-            </View>
-
-            <View style={styles.cajaInsignia}>
+              </View>
+              </View>
+              <View style={styles.cajaInsignia}>
                 <Text style={styles.insigniaTitulo}>ECO-SCORE</Text>
-                <View style={[styles.insigniaValor, { backgroundColor: getNutriScoreColor(data?.ecoscore_grade) }]}>
-                <Text style={styles.insigniaLetra}>{data?.ecoscore_grade?.toUpperCase() || "?"}</Text>
-                </View>
-            </View>
+                <InsigniaEcoscore letra={data?.ecoscore_grade} />
+              </View>
             </View>
         </View>
 
