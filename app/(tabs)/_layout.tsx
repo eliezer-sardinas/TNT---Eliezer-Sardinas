@@ -22,8 +22,23 @@ export default function RootLayout() {
         }}
       />
       <Tabs.Screen
+        name="buscar"
+        options={{
+          title: "Buscar",
+          tabBarLabel: "Buscar",
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? "search" : "search-outline"}
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="favoritos"
         options={{
+          href: null, // para que no se muestre el tab de favoritos al cargar los componentes
           title: "Favoritos",
           headerTitle: "Favoritos",
           tabBarLabel: "Favoritos",
@@ -39,7 +54,7 @@ export default function RootLayout() {
       <Tabs.Screen
         name="clases"
         options={{
-          href: null, // para que no se muestre el tab de clases, aunque el codigo fisico siga estando, para que pueda ver lso ejemplos de las clases
+          href: null, // para que no se muestre el tab de clases de ejemplo al cargar los componentes
           title: "Clases",
           headerTitle: "Clases",
           tabBarLabel: "Clases",

@@ -66,14 +66,16 @@ export async function searchProducts(
 
   export async function searchProductsByQuery(
     query: string,
+    page: number = 1,
   ): Promise<ProductSearchResponse> {
     const BASE_URL = process.env.EXPO_PUBLIC_API_URL;
     const url = `${BASE_URL}/v2/search`;
     const params = new URLSearchParams({
-    search_terms: query,
-    // optimización inyectada en la función del buscador (corrigiendo el _id)
-    fields: "_id,product_name,brands,image_url,nutriscore_grade,ecoscore_grade",
-  });
+      search_terms: query,
+      page_size: "10",
+      page: String(page),
+      fields: "_id,product_name,brands,image_url,nutriscore_grade,ecoscore_grade",
+    });;
 
   const response = await fetch(`${url}?${params.toString()}`, {
     headers: { "User-Agent": "UNTDF TNT 2026" },
@@ -84,6 +86,7 @@ export async function searchProducts(
   }
 
   const data = await response.json();
+  console.log("search_terms:", query, "count:", data.count, "products:", data.products?.length);
 
   return data as ProductSearchResponse;
 }
