@@ -1,0 +1,139 @@
+import { useInfiniteProductosByCategoria } from "@/src/hooks/useInfiniteProductosByCategoria";
+import { ROUTES } from "@/src/navigation/routes";
+import { theme } from "@/src/theme/global";
+import { ProductoItem } from "@/src/components/producto-item";
+import { Buscador } from "@/src/components/buscador";
+import { Stack, useLocalSearchParams } from "expo-router";
+import { useState } from "react";
+import {
+  ActivityIndicator,
+  FlatList,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+
+type EtiquetaParams = {
+  nombre: string;
+};
+
+export function EtiquetasShowScreen() {
+  const { nombre } = useLocalSearchParams<EtiquetaParams>();
+  const [busqueda, setBusqueda] = useState("");
+
+  const {
+    data,
+    hasNextPage,
+    fetchNextPage,
+    isFetchingNextPage,
+    isError,
+    isFetchNextPageError,
+    isLoading,
+  } = useInfiniteProductosByCategoria(nombre);
+
+  const productosCombinados =
+    data?.pages.flatMap((page) => page.products) ?? [];
+
+  const productosFiltrados = productosCombinados.filter((item) => {
+    if (busqueda === "") return true;
+    const nombreProducto = item.name ? item.name.toLowerCase() : "";
+    return nombreProducto.includes(busqueda.toLowerCase());
+  });
+
+  const FooterComponent = () => {
+    if (!hasNextPage) return null;
+    if (isFetchingNextPage) {
+      return <ActivityIndicator size="large" color={theme.colors.primary} />;
+    }
+    if (isFetchNextPageError) {
+      return (
+        <Text style={{ fontSize: 30, color: "red" }}>
+          Error al cargar más productos.
+        </Text>
+      );
+    }
+    return null;
+  };
+  if (isLoading) {
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: "#f8f9fa" }}>
+        <ActivityIndicator size="large" color="#0f172a" />
+      </View>
+    );
+  }
+
+    return (
+    <View style={styles.container}>
+      <Stack.Screen options={{ title: nombre }} />
+
+      <View style={styles.headerSection}>
+        <View>
+          <Text style={styles.categoryTitle}>{nombre}</Text>
+          <Text style={styles.itemsCount}>
+            {productosCombinados.length} ITEMS FOUND
+          </Text>
+        </View>
+      </View>
+
+      {isError ? (
+        <View style={styles.errorContainer}>
+          <Text style={styles.errorText}>Error al cargar los productos.</Text>
+        </View>
+      ) : productosCombinados.length > 0 ? (
+        <>
+          <Buscador value={busqueda} onChangeText={setBusqueda} />
+          <FlatList
+            data={productosFiltrados}
+            contentContainerStyle={styles.listContent}
+            keyExtractor={(item) => item.id}
+            renderItem={({ item }) => <ProductoItem {...item} />}
+            ListFooterComponent={<FooterComponent />}
+            onEndReached={() => fetchNextPage()}
+            onEndReachedThreshold={0.5}
+          />
+        </>
+      ) : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#f8f9fa",
+  },
+  headerSection: {
+    paddingHorizontal: 24,
+    paddingTop: 12,
+    paddingBottom: 4,
+  },
+  categoryTitle: {
+    fontSize: 30,
+    fontWeight: "800",
+    color: "#191c1d",
+    letterSpacing: -0.5,
+  },
+  itemsCount: {
+    fontSize: 12,
+    color: "#71717a",
+    letterSpacing: 2,
+    marginTop: 4,
+  },
+  listContent: {
+    paddingHorizontal: 24,
+    paddingBottom: 24,
+    gap: 12,
+  },
+
+  errorContainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: 24,
+  },
+  errorText: {
+    fontSize: 16,
+    color: "#64748b",
+    fontWeight: "600",
+  },
+});
