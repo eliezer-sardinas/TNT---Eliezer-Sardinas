@@ -1,5 +1,5 @@
 import { useInfiniteProductosByCategoria } from "@/src/hooks/useInfiniteProductosByCategoria";
-import { ROUTES } from "@/src/navigation/routes";
+import { useRefreshOnFocus } from "@/src/hooks/useRefreshOnFocus";
 import { theme } from "@/src/theme/global";
 import { ProductoItem } from "@/src/components/producto-item";
 import { Buscador } from "@/src/components/buscador";
@@ -30,6 +30,8 @@ export function MarcasShowScreen() {
     isFetchNextPageError,
     isLoading,
   } = useInfiniteProductosByCategoria(nombre);
+
+  useRefreshOnFocus(["products-infinite", nombre]);
 
   const productosCombinados =
     data?.pages.flatMap((page) => page.products) ?? [];
