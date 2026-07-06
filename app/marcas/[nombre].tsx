@@ -1,4 +1,4 @@
-import { useProductos } from "@/src/hooks/useProductos";
+import { useProductosByCategoria } from "@/src/hooks/useProductosByCategoria";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { View, ActivityIndicator} from "react-native";
 import ListaProductos from "@/src/components/lista-productos";
@@ -9,7 +9,7 @@ type MarcaParams = {
 
 export default function MarcaScreen() {
   const { nombre } = useLocalSearchParams<MarcaParams>();
-  const { data, isLoading} = useProductos(nombre);
+  const { data, isLoading } = useProductosByCategoria(nombre);
 
   return (
     <View style={{ flex: 1 }}>
