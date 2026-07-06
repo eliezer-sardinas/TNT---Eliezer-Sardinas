@@ -8,7 +8,9 @@ export function useInfiniteProductosByCategoria(categoria: string) {
     staleTime: 2_000,
     initialPageParam: 1,
     queryFn: async ({ pageParam }) => {
+      console.log("Buscando:", categoria, "página:", pageParam);
       const response = await searchProducts(categoria, pageParam);
+      console.log("Respuesta recibida");
       return transformSearchProductsResponse(response);
     },
     getNextPageParam: (lastPage) => {

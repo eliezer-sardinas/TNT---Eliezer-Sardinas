@@ -33,20 +33,24 @@ export async function searchProducts(
   categorias: string,
   page: number = 1,
 ): Promise<ProductSearchResponse> {
-  const BASE_URL = process.env.EXPO_PUBLIC_API_URL;
-  const url = `${BASE_URL}/v2/search`;
-  const params = new URLSearchParams({
-  categories_tags: categorias,
+  try {
+    const BASE_URL = process.env.EXPO_PUBLIC_API_URL;
+    const url = `${BASE_URL}/v2/search`;
+    const params = new URLSearchParams({
+    categories_tags: categorias,
       page_size: "10",
       page: String(page),
       // optimización inyectada en la función de categorías
       fields: "_id,product_name,brands,image_url,nutriscore_grade,ecoscore_grade",
     });
 
+    console.log("URL:", `${url}?${params.toString()}`);
+    console.log("BASE_URL:", BASE_URL);
+
     const response = await fetch(`${url}?${params.toString()}`, {
       headers: { "User-Agent": "UNTDF TNT 2026" },
     });
-
+    console.log("Status:", response.status);
     if (!response.ok) {
       throw new Error(`Error HTTP: ${response.status}`);
     }
@@ -54,6 +58,10 @@ export async function searchProducts(
     const data = await response.json();
 
     return data as ProductSearchResponse;
+  } catch (error) {
+    console.log("Error en searchProducts:", error);
+    throw error;
+  }
   }
 
   export async function searchProductsByQuery(
