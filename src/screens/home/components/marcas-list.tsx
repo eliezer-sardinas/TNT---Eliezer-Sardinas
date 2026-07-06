@@ -2,7 +2,7 @@ import { marcas } from "@/src/data/marcas";
 import { buildRoute, ROUTES } from "@/src/navigation/routes";
 import { theme } from "@/src/theme/global";
 import { useRouter } from "expo-router";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View, Image } from "react-native";
 
 export function MarcasList() {
   const router = useRouter();
@@ -21,7 +21,7 @@ export function MarcasList() {
           ]}
         >
           <View style={styles.brandCircle}>
-            <Text style={styles.brandCircleText} />
+            <Image source={marca.imagen} style={styles.brandImage} resizeMode="cover" />
           </View>
           <Text style={styles.brandName}>{marca.nombre}</Text>
         </Pressable>
@@ -53,12 +53,17 @@ const styles = StyleSheet.create({
     opacity: 0.9,
   },
   brandCircle: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: theme.colors.primary,
+    width: 72,
+    height: 72,
+    borderRadius: 36,
     alignItems: "center",
     justifyContent: "center",
+    overflow: "hidden"
+  },
+  brandImage: {
+    width: 72,
+    height: 72,
+    borderRadius: 36,
   },
   brandCircleText: {
     fontSize: 16,
