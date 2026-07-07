@@ -84,7 +84,9 @@ export function CategoriasShowScreen() {
         </View>
       ) : productosCombinados.length > 0 ? (
         <>
-          <Buscador value={busqueda} onChangeText={setBusqueda} />
+          <View style={{ paddingHorizontal: 24, marginBottom: 10 }}>
+            <Buscador value={busqueda} onChangeText={setBusqueda} />
+          </View>
           <FlatList
             data={productosFiltrados}
             contentContainerStyle={styles.listContent}

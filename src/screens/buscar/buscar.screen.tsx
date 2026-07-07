@@ -91,10 +91,6 @@ export function BuscarScreen() {
             onChangeText={setQuery} 
             onSubmitEditing={ejecutarBusqueda} 
           />
-          <Pressable style={styles.searchButton} onPress={ejecutarBusqueda}>
-            <Text style={styles.searchButtonText}>Buscar</Text>
-          </Pressable>
-
           <Pressable
             style={({ pressed }) => [styles.scanButton, pressed && styles.scanButtonPressed]}
             onPress={handleOpenModal}
@@ -223,7 +219,14 @@ const styles = StyleSheet.create({
   headerSection: { paddingHorizontal: 24, paddingBottom: 10 },
   title: { fontSize: 30, fontWeight: "800", color: "#191c1d", marginBottom: 12 },
   searchRow: { flexDirection: "row", alignItems: "center", gap: 12 },
-  scanButton: { width: 56, height: 56, borderRadius: 12, backgroundColor: theme.colors.primary, justifyContent: "center", alignItems: "center", marginBottom: 16 },
+  scanButton: {
+    width: 48,
+    height: 48,
+    borderRadius: 12,
+    backgroundColor: theme.colors.primary,
+    justifyContent: "center",
+    alignItems: "center",
+  },
   scanButtonPressed: { opacity: 0.8 },
   emptyState: { flex: 1, justifyContent: "center", alignItems: "center", gap: 12, paddingHorizontal: 40 },
   emptyTitle: { fontSize: 20, fontWeight: "700", color: "#a1a1aa", marginTop: 8 },

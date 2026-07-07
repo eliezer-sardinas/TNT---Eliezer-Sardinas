@@ -1,4 +1,5 @@
 import { TextInput, StyleSheet, View, StyleProp, ViewStyle } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 
 type BuscadorProps = {
   value: string;
@@ -9,10 +10,11 @@ type BuscadorProps = {
 
 export function Buscador({ value, onChangeText, onSubmitEditing, style }: BuscadorProps) {
   return (
-    <View style={style}>
+    <View style={[styles.searchContainer, style]}>
+      <Ionicons name="search-outline" size={20} color="#94a3b8" style={styles.icon} />
       <TextInput
-        style={styles.buscadorProducto}
-        placeholder="🔍 Buscar productos..."
+        style={styles.input}
+        placeholder="Buscar..."
         placeholderTextColor="#94a3b8"
         value={value}
         onChangeText={onChangeText}
@@ -24,10 +26,21 @@ export function Buscador({ value, onChangeText, onSubmitEditing, style }: Buscad
 }
 
 const styles = StyleSheet.create({
-  buscadorProducto: {
+  searchContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#f1f5f9",
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    height: 48,
+  },
+  icon: {
+    marginRight: 8,
+  },
+  input: {
+    flex: 1,
     fontSize: 16,
-    backgroundColor: "#e2e8f0",
-    padding: 16,
-    borderRadius: 12,
+    color: "#1e293b",
+    height: "100%",
   },
 });
