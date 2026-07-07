@@ -69,12 +69,14 @@ export async function searchProducts(
     page: number = 1,
   ): Promise<ProductSearchResponse> {
     const BASE_URL = process.env.EXPO_PUBLIC_API_URL;
-    const url = `${BASE_URL}/v2/search`;
+    //const url = `${BASE_URL}/v2/search`;
+    const url = `https://world.openfoodfacts.org/cgi/search.pl`;
     const params = new URLSearchParams({
       search_terms: query,
       page_size: "10",
       page: String(page),
       fields: "_id,product_name,brands,image_url,nutriscore_grade,ecoscore_grade",
+      json: "1",
     });;
 
   const response = await fetch(`${url}?${params.toString()}`, {

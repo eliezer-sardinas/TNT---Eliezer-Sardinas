@@ -73,7 +73,11 @@ export function BuscarScreen() {
 
   const ejecutarBusqueda = () => {
     if (query.trim().length > 0) {
-      setSearchTerm(query.trim());
+      if (/^\d{8,}$/.test(query.trim())) {
+        router.push({ pathname: ROUTES.PRODUCTO, params: { id: query.trim() } });
+      } else {
+        setSearchTerm(query.trim());
+      }
     }
   };
 
