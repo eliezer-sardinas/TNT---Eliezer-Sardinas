@@ -91,8 +91,12 @@ export function MarcasShowScreen() {
             contentContainerStyle={styles.listContent}
             keyExtractor={(item) => item.id}
             renderItem={({ item }) => <ProductoItem {...item} />}
-            ListFooterComponent={<FooterComponent />}
-            onEndReached={() => fetchNextPage()}
+            ListFooterComponent={busqueda === "" ? <FooterComponent /> : null}
+            onEndReached={() => {
+              if (busqueda === "" && hasNextPage) {
+                fetchNextPage();
+              }
+            }}
             onEndReachedThreshold={0.5}
           />
         </>
