@@ -8,7 +8,7 @@ export interface ProductDetailResponse {
 export async function getProduct(id: string): Promise<Product> {
   const BASE_URL = process.env.EXPO_PUBLIC_API_URL;
   const getParams =
-    "?fields=abbreviated_product_name,ecoscore_grade,id,image_url,ingredients_text,nutriscore_grade,nutriscore_score,nutriments";
+    "?fields=product_name,brands,nova_group,allergens,ecoscore_grade,id,image_url,ingredients_text,nutriscore_grade,nutriscore_score,nutriments";
 
   const url = `${BASE_URL}/v2/product/${encodeURIComponent(id)}${getParams}`;
 

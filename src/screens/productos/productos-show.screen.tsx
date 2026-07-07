@@ -103,21 +103,14 @@ return (
                 contentFit="contain"
                 transition={300}
             />
-            <Pressable style={styles.favoriteButton} onPress={toggleFavorito}>
-            <Ionicons
-                name={isFavorito ? "heart" : "heart-outline"}
-                size={22}
-                color="white"
-            />
-            </Pressable>
         </View>
 
         {/* informacion principal del producto */}
         <View style={[styles.tarjeta, styles.tarjetaPrincipal]}>
-            <Text style={styles.marca}>{data?.brands?.toUpperCase() || "SIN MARCA"}</Text>
-            <Text style={styles.nombre}>{data?.product_name || "Producto sin nombre"}</Text>
+          <Text style={styles.marca}>{data?.brands?.toUpperCase() || "SIN MARCA"}</Text>
+          <Text style={styles.nombre}>{data?.product_name || "Producto sin nombre"}</Text>
 
-            <View style={styles.insigniasFila}>
+          <View style={styles.insigniasFila}>
             <View style={styles.cajaInsignia}>
               <Text style={styles.insigniaTitulo}>NUTRI-SCORE</Text>
               <InsigniaNutriscore letra={data?.nutriscore_grade} />
@@ -127,46 +120,46 @@ return (
               <View style={[styles.insigniaValor, { backgroundColor: getNovaGroupColor(data?.nova_group) }]}>
                 <Text style={styles.insigniaLetra}>{data?.nova_group || "?"}</Text>
               </View>
-              </View>
-              <View style={styles.cajaInsignia}>
-                <Text style={styles.insigniaTitulo}>ECO-SCORE</Text>
-                <InsigniaEcoscore letra={data?.ecoscore_grade} />
-              </View>
             </View>
-        </View>
+            <View style={styles.cajaInsignia}>
+              <Text style={styles.insigniaTitulo}>ECO-SCORE</Text>
+              <InsigniaEcoscore letra={data?.ecoscore_grade} />
+            </View>
+          </View>
 
-        {/* ingredientes y alergenos */}
-        
-        {/* chips de macros */}
-        <View style={styles.macrosScroll}>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.macrosContent}>
-            <View style={styles.macroChip}>
-              <Text style={styles.macroLabel}>ENERGY</Text>
-              <Text style={styles.macroValue}>{data?.nutriments?.["energy-kj_100g"] ?? "-"} kJ</Text>
-            </View>
-            <View style={styles.macroChip}>
-              <Text style={styles.macroLabel}>FAT</Text>
-              <Text style={styles.macroValue}>{data?.nutriments?.fat_100g ?? "-"}g</Text>
-            </View>
-            <View style={styles.macroChip}>
-              <Text style={styles.macroLabel}>PROTEIN</Text>
-              <Text style={styles.macroValue}>{data?.nutriments?.proteins_100g ?? "-"}g</Text>
-            </View>
-            <View style={styles.macroChip}>
-              <Text style={styles.macroLabel}>CARBS</Text>
-              <Text style={styles.macroValue}>{data?.nutriments?.carbohydrates_100g ?? "-"}g</Text>
-            </View>
-            {data?.nutriments?.fiber_100g != null && (
+          {/* ingredientes y alergenos */}
+          
+          {/* chips de macros */}
+          <View style={styles.macrosScroll}>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.macrosContent}>
               <View style={styles.macroChip}>
-                <Text style={styles.macroLabel}>FIBRE</Text>
-                <Text style={styles.macroValue}>{data.nutriments.fiber_100g}g</Text>
+                <Text style={styles.macroLabel}>ENERGY</Text>
+                <Text style={styles.macroValue}>{data?.nutriments?.["energy-kj_100g"] ?? "-"} kJ</Text>
               </View>
-            )}
-            <View style={styles.macroChip}>
-              <Text style={styles.macroLabel}>SALT</Text>
-              <Text style={styles.macroValue}>{data?.nutriments?.salt_100g ?? "-"}g</Text>
-            </View>
-          </ScrollView>
+              <View style={styles.macroChip}>
+                <Text style={styles.macroLabel}>FAT</Text>
+                <Text style={styles.macroValue}>{data?.nutriments?.fat_100g ?? "-"}g</Text>
+              </View>
+              <View style={styles.macroChip}>
+                <Text style={styles.macroLabel}>PROTEIN</Text>
+                <Text style={styles.macroValue}>{data?.nutriments?.proteins_100g ?? "-"}g</Text>
+              </View>
+              <View style={styles.macroChip}>
+                <Text style={styles.macroLabel}>CARBS</Text>
+                <Text style={styles.macroValue}>{data?.nutriments?.carbohydrates_100g ?? "-"}g</Text>
+              </View>
+              {data?.nutriments?.fiber_100g != null && (
+                <View style={styles.macroChip}>
+                  <Text style={styles.macroLabel}>FIBRE</Text>
+                  <Text style={styles.macroValue}>{data.nutriments.fiber_100g}g</Text>
+                </View>
+              )}
+              <View style={styles.macroChip}>
+                <Text style={styles.macroLabel}>SALT</Text>
+                <Text style={styles.macroValue}>{data?.nutriments?.salt_100g ?? "-"}g</Text>
+              </View>
+            </ScrollView>
+          </View>
         </View>
 
         <View style={styles.tarjeta}>
@@ -356,7 +349,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   macroChip: {
-    backgroundColor: "#f1f5f9",
+    backgroundColor: "#c6e9be",
     borderRadius: 4,
     paddingHorizontal: 12,
     paddingVertical: 8,
