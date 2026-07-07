@@ -19,22 +19,20 @@ import {
 import { searchProductsByQuery } from "@/src/services/productos.service";
 import { transformSearchProductsResponse } from "@/src/transformers/search-products.transformer";
 import { ProductoItem } from "@/src/components/producto-item";
-import { useQuery } from "@tanstack/react-query";
+import { useInfiniteProductosByQuery } from "@/src/hooks/useInfiniteProductosByQuery";
 
 export function BuscarScreen() {
   const [query, setQuery] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
-
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ["search", searchTerm],
-    queryFn: async () => {
-      const response = await searchProductsByQuery(searchTerm, 1);
-      return transformSearchProductsResponse(response);
-    },
-    enabled: searchTerm.length > 0,
-  });
-
-  const productos = data?.products ?? [];
+  const {
+    data,
+    isLoading,
+    isError,
+    hasNextPage,
+    fetchNextPage,
+    isFetchingNextPage,
+  } = useInfiniteProductosByQuery(searchTerm);
+  const productos = data?.pages.flatMap((page) => page.products) ?? [];
   const [modalVisible, setModalVisible] = useState(false);
 
   // Estados de cámara
@@ -86,7 +84,12 @@ export function BuscarScreen() {
       <Stack.Screen options={{ title: "Buscar", headerShown: false }} />
 
       <View style={styles.headerSection}>
-        <Text style={styles.title}>Buscar productos</Text>
+        <Text style={styles.title}>Buscar</Text>
+        {searchTerm.length > 0 && !isLoading && !isError && (
+          <Text style={styles.itemsCount}>
+            {productos.length} {productos.length === 1 ? 'ITEM FOUND' : 'ITEMS FOUND'}
+          </Text>
+        )}
 
         <View style={styles.searchRow}>
           <Buscador 
@@ -129,6 +132,14 @@ export function BuscarScreen() {
           keyExtractor={(item) => item.id}
           contentContainerStyle={styles.listContent}
           renderItem={({ item }) => <ProductoItem {...item} />}
+          onEndReached={() => {
+            console.log("hasNextPage:", hasNextPage);
+            if (hasNextPage) fetchNextPage();
+          }}
+          onEndReachedThreshold={0.5}
+          ListFooterComponent={
+            isFetchingNextPage ? <ActivityIndicator size="large" color="#0f172a" /> : null
+          }
           ListEmptyComponent={
             <View style={styles.emptyState}>
               <Ionicons name="search-outline" size={48} color="#a1a1aa" />
@@ -219,7 +230,7 @@ export function BuscarScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#f8f9fa", paddingTop: 40 },
+  container: { flex: 1, backgroundColor: "#f8f9fa", paddingTop: 40, paddingBottom: 4 },
   headerSection: { paddingHorizontal: 24, paddingBottom: 10 },
   title: { fontSize: 30, fontWeight: "800", color: "#191c1d", marginBottom: 12 },
   searchRow: { flexDirection: "row", alignItems: "center", gap: 12 },
@@ -274,5 +285,17 @@ const styles = StyleSheet.create({
   searchButtonText: {
     color: "white",
     fontWeight: "700",
+  },
+  categoryTitle: {
+    fontSize: 30,
+    fontWeight: "800",
+    color: "#191c1d",
+    letterSpacing: -0.5,
+  },
+  itemsCount: {
+    fontSize: 12,
+    color: "#71717a",
+    letterSpacing: 2,
+    marginBottom: 8,
   },
 });
