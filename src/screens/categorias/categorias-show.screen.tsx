@@ -73,7 +73,7 @@ export function CategoriasShowScreen() {
         <View>
           <Text style={styles.categoryTitle}>{nombre}</Text>
           <Text style={styles.itemsCount}>
-            {productosCombinados.length} ITEMS FOUND
+            {productosFiltrados.length} {productosFiltrados.length === 1 ? 'ITEM FOUND' : 'ITEMS FOUND'}
           </Text>
         </View>
       </View>
