@@ -77,7 +77,7 @@ export function EtiquetasShowScreen() {
         </View>
       </View>
 
-      {isError ? (
+      {isError && productosCombinados.length === 0 ? (
         <View style={styles.errorContainer}>
           <Text style={styles.errorText}>Error al cargar los productos.</Text>
         </View>
